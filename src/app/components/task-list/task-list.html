@@ -1,0 +1,32 @@
+<div class="neumo-panel">
+  <table *ngIf="tareas && tareas.length > 0">
+    <thead>
+      <tr>
+        <th>Descripción</th>
+        <th>Proyecto</th>
+        <th>Asignado A</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let tarea of tareas">
+        <td>{{ tarea.descripcion }}</td>
+        <td>{{ tarea.proyecto }}</td>
+        <td>{{ tarea.asignadoA }}</td>
+        <td>
+          <span class="status" [class.completada]="tarea.completada">
+            {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+          </span>
+        </td>
+        <td class="acciones">
+          <button (click)="editar.emit(tarea)" class="btn-editar">Editar</button>
+          <button (click)="eliminar.emit(tarea.id)" class="btn-eliminar">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="!tareas || tareas.length === 0" class="empty-state">
+    No hay tareas para mostrar.
+  </div>
+</div>

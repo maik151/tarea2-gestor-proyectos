@@ -1,0 +1,11 @@
+<h2>Gestor de Proyectos</h2>
+<app-task-form 
+  [tareaParaEditar]="tareaActual"
+  (guardar)="onGuardar($event)">
+</app-task-form>
+<hr>
+<app-task-list
+  [tareas]="(tareas$ | async)!" 
+  (editar)="onEditar($event)"
+  (eliminar)="onEliminar($event)">
+</app-task-list>

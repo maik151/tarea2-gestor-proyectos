@@ -1,0 +1,108 @@
+
+:host form {
+  background: #e0e0e0;
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 9px 9px 18px #bebebe,
+              -9px -9px 18px #ffffff;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2rem; 
+}
+label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+  color: #555;
+  font-size: 0.9rem;
+}
+input[type="text"],
+select {
+  width: 100%;
+  padding: 14px;
+  margin: 0;
+  background: #e0e0e0;
+  border: none;
+  border-radius: 12px;
+  color: #333;
+  font-size: 1rem;
+  box-sizing: border-box;
+  box-shadow: inset 5px 5px 10px #bebebe,
+              inset -5px -5px 10px #ffffff;
+  transition: box-shadow 0.2s ease;
+}
+input[type="text"]:focus,
+select:focus {
+  outline: none; 
+  box-shadow: inset 7px 7px 12px #bebebe, 
+              inset -7px -7px 12px #ffffff;
+}
+select option {
+  background: #e0e0e0;
+  color: #333;
+}
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+}
+.checkbox-label {
+  margin: 0 0 0 12px; 
+  font-weight: 400;
+  color: #444;
+}
+input[type="checkbox"] {
+  height: 22px;
+  width: 22px;
+  margin: 0;
+  appearance: none;
+  background: #e0e0e0;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: inset 3px 3px 6px #bebebe,
+              inset -3px -3px 6px #ffffff;
+}
+input[type="checkbox"]:checked {
+  background-color: #764ba2;
+  box-shadow: 2px 2px 4px #bebebe,
+              -2px -2px 4px #ffffff;
+}
+.submit-button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  background: #e0e0e0;
+  color: #5a4bad;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 5px 5px 10px #bebebe,
+              -5px -5px 10px #ffffff;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+  grid-column: 2 / 3;
+  justify-self: end;
+}
+.submit-button:hover:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 3px 3px 6px #bebebe,
+              -3px -3px 6px #ffffff;
+}
+.submit-button:active:not(:disabled) {
+  box-shadow: inset 5px 5px 10px #bebebe,
+              inset -5px -5px 10px #ffffff;
+}
+.submit-button:disabled {
+  background: #ccc;
+  color: #777;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.full-width {
+  grid-column: 1 / -1;
+}
+.error {
+  color: #c62828;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-top: 8px;
+}

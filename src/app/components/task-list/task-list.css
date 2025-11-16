@@ -1,0 +1,78 @@
+
+.neumo-panel {
+  background: #e0e0e0;
+  border-radius: 20px;
+  padding: 1.5rem 2.5rem; 
+  box-shadow: 9px 9px 18px #bebebe,
+              -9px -9px 18px #ffffff;
+  overflow: hidden;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: transparent;
+}
+th, td {
+  padding: 1.25rem 0.5rem; 
+  text-align: left;
+  border-bottom: 1px solid #d1d1d1;
+}
+th {
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #555;
+  font-size: 0.85rem;
+}
+tr:last-child td {
+  border-bottom: none;
+}
+.acciones button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #e0e0e0;
+  font-weight: bold;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-right: 8px;
+  box-shadow: 4px 4px 8px #bebebe,
+              -4px -4px 8px #ffffff;
+  transition: box-shadow 0.2s ease, transform 0.1s ease;
+}
+.acciones button:hover {
+  transform: translateY(1px);
+  box-shadow: 2px 2px 4px #bebebe,
+              -2px -2px 4px #ffffff;
+}
+.acciones button:active {
+  box-shadow: inset 3px 3px 6px #bebebe,
+              inset -3px -3px 6px #ffffff;
+}
+.btn-editar {
+  color: #3f51b5; 
+}
+.btn-eliminar {
+  color: #c62828; 
+}
+.status {
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #d84315; 
+  background: #e0e0e0;
+  box-shadow: inset 3px 3px 6px #bebebe,
+              inset -3px -3px 6px #ffffff;
+}
+.status.completada {
+  color: #2e7d32; 
+  box-shadow: 4px 4px 8px #bebebe,
+              -4px -4px 8px #ffffff;
+}
+.empty-state {
+  padding: 2.5rem;
+  text-align: center;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #777;
+}
