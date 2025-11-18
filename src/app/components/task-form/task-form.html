@@ -1,28 +1,59 @@
 <form [formGroup]="taskForm" (ngSubmit)="onGuardar()">
-  <div class="full-width">
+  
+  <div>
     <label for="descripcion">Descripción:</label>
     <input id="descripcion" type="text" formControlName="descripcion" placeholder="Ej: Implementar el login..."/>
-    <div *ngIf="taskForm.get('descripcion')?.invalid && taskForm.get('descripcion')?.touched" class="error">
+    <div *ngIf="taskForm.get('descripcion')?.touched && taskForm.get('descripcion')?.invalid" class="error">
       La descripción es requerida.
     </div>
   </div>
+
   <div>
     <label for="proyecto">Proyecto:</label>
     <select id="proyecto" formControlName="proyecto">
       <option *ngFor="let p of proyectos" [value]="p">{{ p }}</option>
     </select>
   </div>
+
   <div>
     <label for="asignadoA">Asignado A:</label>
     <select id="asignadoA" formControlName="asignadoA">
       <option *ngFor="let a of asignados" [value]="a">{{ a }}</option>
     </select>
   </div>
-  <div class="checkbox-group full-width">
-    <input id="completada" type="checkbox" formControlName="completada" />
-    <label for="completada" class="checkbox-label">Marcar como Completada</label>
+
+  <div>
+    <label for="estado">Estado:</label>
+    <select id="estado" formControlName="estado">
+      <option value="Pendiente">Pendiente</option>
+      <option value="En Progreso">En Progreso</option>
+      <option value="Completada">Completada</option>
+    </select>
   </div>
-  <button type="submit" [disabled]="taskForm.invalid" class="submit-button">
+
+  <div>
+    <label for="prioridad">Prioridad:</label>
+    <select id="prioridad" formControlName="prioridad">
+      <option value="Baja">Baja</option>
+      <option value="Media">Media</option>
+      <option value="Alta">Alta</option>
+    </select>
+  </div>
+
+  <div class="full-width">
+    <label for="fechaVencimiento">Fecha de Vencimiento:</label>
+    <input id="fechaVencimiento" type="date" formControlName="fechaVencimiento">
+    
+    <div *ngIf="taskForm.get('fechaVencimiento')?.touched && taskForm.get('fechaVencimiento')?.errors?.['fechaInvalida']" class="error">
+      La fecha de vencimiento no puede ser en el pasado.
+    </div>
+    <div *ngIf="taskForm.get('fechaVencimiento')?.touched && taskForm.get('fechaVencimiento')?.errors?.['required']" class="error">
+      La fecha es requerida.
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary submit-button">
+    <fa-icon [icon]="tareaParaEditar ? faSave : faPlus"></fa-icon>
     {{ tareaParaEditar ? 'Actualizar Tarea' : 'Crear Tarea' }}
   </button>
 </form>

@@ -1,0 +1,79 @@
+<div class="kanban-container" cdkDropListGroup>
+
+  <div class="kanban-column">
+    <h3 class="column-header" [style.color]="'var(--color-text-light)'">
+      <fa-icon [icon]="faClock"></fa-icon>
+      Pendiente ({{ pendientes.length }})
+    </h3>
+
+    <div
+      cdkDropList
+      id="Pendiente"
+      [cdkDropListData]="pendientes"
+      (cdkDropListDropped)="onDrop($event)"
+      class="kanban-list">
+      
+      <app-task-card
+        *ngFor="let tarea of pendientes"
+        [tarea]="tarea"
+        (editar)="editarTarea.emit(tarea)"
+        (eliminar)="eliminarTarea.emit(tarea.id!)"
+        cdkDrag>
+        
+        <div class="kanban-placeholder" *cdkDragPlaceholder></div>
+      </app-task-card>
+
+    </div>
+  </div>
+
+  <div class="kanban-column">
+    <h3 class="column-header" [style.color]="'var(--color-warning)'">
+      <fa-icon [icon]="faSpinner"></fa-icon>
+      En Progreso ({{ enProgreso.length }})
+    </h3>
+
+    <div
+      cdkDropList
+      id="En Progreso"
+      [cdkDropListData]="enProgreso"
+      (cdkDropListDropped)="onDrop($event)"
+      class="kanban-list">
+      
+      <app-task-card
+        *ngFor="let tarea of enProgreso"
+        [tarea]="tarea"
+        (editar)="editarTarea.emit(tarea)"
+        (eliminar)="eliminarTarea.emit(tarea.id!)"
+        cdkDrag>
+        <div class="kanban-placeholder" *cdkDragPlaceholder></div>
+      </app-task-card>
+
+    </div>
+  </div>
+
+  <div class="kanban-column">
+    <h3 class="column-header" [style.color]="'var(--color-success)'">
+      <fa-icon [icon]="faCheckDouble"></fa-icon>
+      Completada ({{ completadas.length }})
+    </h3>
+
+    <div
+      cdkDropList
+      id="Completada"
+      [cdkDropListData]="completadas"
+      (cdkDropListDropped)="onDrop($event)"
+      class="kanban-list">
+      
+      <app-task-card
+        *ngFor="let tarea of completadas"
+        [tarea]="tarea"
+        (editar)="editarTarea.emit(tarea)"
+        (eliminar)="eliminarTarea.emit(tarea.id!)"
+        cdkDrag>
+        <div class="kanban-placeholder" *cdkDragPlaceholder></div>
+      </app-task-card>
+
+    </div>
+  </div>
+
+</div>

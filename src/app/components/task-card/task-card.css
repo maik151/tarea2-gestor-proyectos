@@ -1,0 +1,111 @@
+/* src/app/components/task-card/task-card.component.css */
+
+.task-card {
+  background: var(--color-panel);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* Aumentamos el espacio entre filas */
+  border-left: 5px solid var(--color-primary); 
+}
+
+.task-card.en-progreso {
+  border-left-color: var(--color-warning);
+}
+.task-card.completada {
+  border-left-color: var(--color-success);
+  opacity: 0.7;
+}
+
+/* Fila 1: Header */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.proyecto-tag {
+  background-color: #e9eff7;
+  color: var(--color-primary);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.acciones { display: flex; gap: 8px; }
+.btn-icon {
+  padding: 8px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+.btn-secondary { color: var(--color-text-light); }
+.btn-danger { color: var(--color-danger); background-color: #fdeded; }
+.btn-danger:hover { background-color: #fbc6c6; }
+
+/* Fila 2: Body */
+.card-body .descripcion {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* --- ¡NUEVOS ESTILOS! --- */
+/* Fila 3: Detalles (Prioridad y Fecha) */
+.card-details {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+}
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+/* Colores de Prioridad */
+.prioridad-alta {
+  color: var(--color-danger);
+}
+.prioridad-media {
+  color: var(--color-warning);
+}
+.prioridad-baja {
+  color: var(--color-text-light);
+}
+/* --- --- --- --- --- --- */
+
+
+/* Fila 4: Footer */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--color-border); /* Separador */
+  padding-top: 1rem;
+  margin-top: -0.25rem; /* Ajuste por el nuevo 'gap' */
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-light); 
+}
+.status.en-progreso {
+  color: var(--color-warning);
+}
+.status.completada {
+  color: var(--color-success);
+}
+
+.asignado-tag {
+  background-color: #f0f0f0;
+  color: var(--color-text-light);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}

@@ -1,108 +1,119 @@
-
 :host form {
-  background: #e0e0e0;
-  border-radius: 20px;
-  padding: 2.5rem;
-  box-shadow: 9px 9px 18px #bebebe,
-              -9px -9px 18px #ffffff;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem 2rem; 
+  background-color: var(--color-panel);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
+
 label {
   display: block;
-  margin-bottom: 0.75rem;
-  font-weight: 700;
-  color: #555;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: var(--color-text-light);
   font-size: 0.9rem;
 }
-input[type="text"],
+
+input[type="text"], 
+input[type="date"],  /* <-- ¡AÑADE ESTA LÍNEA! */
 select {
   width: 100%;
-  padding: 14px;
+  padding: 12px;
   margin: 0;
-  background: #e0e0e0;
-  border: none;
-  border-radius: 12px;
-  color: #333;
+  background: var(--color-bg); /* Fondo gris claro */
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text);
   font-size: 1rem;
   box-sizing: border-box;
-  box-shadow: inset 5px 5px 10px #bebebe,
-              inset -5px -5px 10px #ffffff;
-  transition: box-shadow 0.2s ease;
+  font-family: 'Roboto', sans-serif; /* Asegura que la fuente sea la misma */
 }
-input[type="text"]:focus,
-select:focus {
-  outline: none; 
-  box-shadow: inset 7px 7px 12px #bebebe, 
-              inset -7px -7px 12px #ffffff;
+
+input[type="text"]:focus, select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
 }
-select option {
-  background: #e0e0e0;
-  color: #333;
-}
+
 .checkbox-group {
   display: flex;
   align-items: center;
+  gap: 10px;
+}
+label.checkbox-label {
+  margin-bottom: 0;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.submit-button {
+  width: 100%; /* Botón ocupa todo el ancho */
   margin-top: 1rem;
 }
-.checkbox-label {
-  margin: 0 0 0 12px; 
-  font-weight: 400;
-  color: #444;
-}
-input[type="checkbox"] {
-  height: 22px;
-  width: 22px;
-  margin: 0;
-  appearance: none;
-  background: #e0e0e0;
-  border-radius: 6px;
-  cursor: pointer;
-  box-shadow: inset 3px 3px 6px #bebebe,
-              inset -3px -3px 6px #ffffff;
-}
-input[type="checkbox"]:checked {
-  background-color: #764ba2;
-  box-shadow: 2px 2px 4px #bebebe,
-              -2px -2px 4px #ffffff;
-}
-.submit-button {
-  padding: 14px 24px;
-  border: none;
-  border-radius: 12px;
-  background: #e0e0e0;
-  color: #5a4bad;
-  font-weight: bold;
-  font-size: 1rem;
-  cursor: pointer;
-  box-shadow: 5px 5px 10px #bebebe,
-              -5px -5px 10px #ffffff;
-  transition: box-shadow 0.2s ease, transform 0.1s ease;
-  grid-column: 2 / 3;
-  justify-self: end;
-}
-.submit-button:hover:not(:disabled) {
-  transform: translateY(1px);
-  box-shadow: 3px 3px 6px #bebebe,
-              -3px -3px 6px #ffffff;
-}
-.submit-button:active:not(:disabled) {
-  box-shadow: inset 5px 5px 10px #bebebe,
-              inset -5px -5px 10px #ffffff;
-}
-.submit-button:disabled {
-  background: #ccc;
-  color: #777;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-.full-width {
-  grid-column: 1 / -1;
-}
+
 .error {
-  color: #c62828;
+  color: var(--color-danger);
   font-size: 0.9rem;
   font-weight: 500;
   margin-top: 8px;
+}
+
+/* 1. Oculta el icono de calendario en Chrome/Safari */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+/* 2. Asegura que el texto (cuando hay fecha) se vea bien */
+input[type="date"] {
+  color: var(--color-text);
+}
+
+/* 3. Estiliza el texto 'dd/mm/aaaa' (si es un placeholder) */
+input[type="date"]::placeholder {
+  color: var(--color-text-light);
+  opacity: 0.8;
+}
+
+/* 4. (El truco) A veces 'dd/mm/aaaa' no es un placeholder, 
+   sino el texto por defecto. Esto lo alinea y colorea. */
+input[type="date"] {
+  text-align: left;
+  padding-left: 12px;
+}
+
+.mat-form-field {
+  width: 100%;
+}
+
+/* 2. Forzamos el estilo de "relleno" para que coincida 
+      con nuestros inputs (fondo gris, sin borde inferior) */
+:host::ng-deep .mat-form-field-appearance-fill .mat-form-field-flex {
+  background-color: var(--color-bg) !important;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0 12px 0 12px; /* Ajuste de padding */
+}
+
+/* 3. Ocultamos la línea de "subrayado" de Material */
+:host::ng-deep .mat-form-field-appearance-fill .mat-form-field-underline {
+  display: none;
+}
+
+/* 4. Ajustamos la altura del input */
+:host::ng-deep .mat-form-field-appearance-fill .mat-input-element {
+  padding-top: 4px; /* Ajuste vertical */
+}
+
+/* 5. Ajustamos el color del icono del calendario */
+:host::ng-deep .mat-datepicker-toggle .mat-icon-button {
+  color: var(--color-text-light);
+}
+
+/* 6. Estilo al hacer Foco (para que coincida) */
+:host::ng-deep .mat-form-field.mat-focused .mat-form-field-flex {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2) !important;
 }

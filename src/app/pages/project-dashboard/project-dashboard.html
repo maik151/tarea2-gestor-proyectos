@@ -1,11 +1,73 @@
-<h2>Gestor de Proyectos</h2>
-<app-task-form 
-  [tareaParaEditar]="tareaActual"
-  (guardar)="onGuardar($event)">
-</app-task-form>
-<hr>
-<app-task-list
-  [tareas]="(tareas$ | async)!" 
-  (editar)="onEditar($event)"
-  (eliminar)="onEliminar($event)">
-</app-task-list>
+<div class="dashboard-grid">
+
+  <h2 class="grid-header">Gestor de Proyectos</h2>
+
+  <div class="grid-stats">
+    <app-stat-card 
+      [titulo]="'Tareas Totales'" 
+      [valor]="totalTareas" 
+      [icono]="faTasks"
+      [color]="'#4a90e2'">
+    </app-stat-card>
+    <app-stat-card 
+      [titulo]="'Tareas Pendientes'" 
+      [valor]="totalPendientes" 
+      [icono]="faClock"
+      [color]="'#f39c12'">
+    </app-stat-card>
+    <app-stat-card 
+      [titulo]="'Tareas Completadas'" 
+      [valor]="totalCompletadas" 
+      [icono]="faCheckDouble"
+      [color]="'#2ecc71'">
+    </app-stat-card>
+  </div>
+
+  <div class="grid-form">
+    <h3><fa-icon [icon]="faPlusCircle"></fa-icon> Añadir Nueva Tarea</h3>
+    <app-task-form 
+      [tareaParaEditar]="tareaActual"
+      (guardar)="onGuardar($event)">
+    </app-task-form>
+  </div>
+
+  <div class="grid-list">
+    
+    <div class="vista-header">
+      <h3><fa-icon [icon]="faListCheck"></fa-icon> Lista de Tareas</h3>
+      <div class="vista-toggle">
+        <button 
+          class="btn btn-icon" 
+          [class.active]="vistaActual === 'lista'" 
+          (click)="vistaActual = 'lista'">
+          <fa-icon [icon]="faList"></fa-icon>
+        </button>
+        <button 
+          class="btn btn-icon" 
+          [class.active]="vistaActual === 'kanban'"
+          (click)="vistaActual = 'kanban'">
+          <fa-icon [icon]="faColumns"></fa-icon>
+        </button>
+      </div>
+    </div>
+    
+    <div *ngIf="vistaActual === 'lista'">
+      <app-task-list
+        [tareas]="(tareas$ | async)!"
+        (editar)="onEditar($event)"
+        (eliminar)="onEliminar($event)">
+      </app-task-list>
+    </div>
+
+    <div *ngIf="vistaActual === 'kanban'">
+      <app-kanban-board
+        [tareas]="(tareas$ | async)!"
+        (estadoActualizado)="onEstadoActualizado($event)"
+        (editarTarea)="onEditar($event)"
+        (eliminarTarea)="onEliminar($event)">
+      </app-kanban-board>
+    </div>
+
+  </div>
+
+</div>

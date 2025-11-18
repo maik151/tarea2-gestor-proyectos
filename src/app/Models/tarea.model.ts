@@ -4,5 +4,11 @@ export interface Tarea {
   descripcion: string;  
   proyecto: string;     
   asignadoA: string;    
-  completada: boolean;
+  estado: 'Pendiente' | 'En Progreso' | 'Completada'; 
+  
+  prioridad: 'Alta' | 'Media' | 'Baja'; 
+  
+  fechaVencimiento: string; 
+  
+  
 }

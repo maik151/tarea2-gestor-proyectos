@@ -1,16 +1,95 @@
 /* src/styles.css */
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+/* Importar estilos de Toastr */
+@import 'ngx-toastr/toastr';
+
+:root {
+  /* Paleta de Colores Corporativa */
+  --color-bg: #f4f7fa;
+  --color-panel: #ffffff;
+  --color-text: #333333;
+  --color-text-light: #777;
+  --color-primary: #4a90e2; /* Azul Corporativo */
+  --color-danger: #e74c3c;  /* Rojo */
+  --color-success: #2ecc71; /* Verde */
+  --color-warning: #f39c12; /* Naranja */
+  --color-border: #e0e6ed;
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-strong: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
 
 body, html {
   height: 100%;
   margin: 0;
   font-family: 'Roboto', sans-serif;
-  color: #333;
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
-/* El color de fondo es clave para el Neumorfismo */
 body {
-  background: #e0e0e0;
   padding: 2rem;
-  box-sizing: border-box; /* Importante */
+  box-sizing: border-box;
 }
+
+/* Estilos base de Botones Semánticos */
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* Espacio entre el icono y el texto */
+}
+
+.btn:disabled {
+  background-color: #ccc;
+  color: #777;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Botón Primario */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: #3a7bc8;
+  box-shadow: var(--shadow-strong);
+  transform: translateY(-2px);
+}
+
+/* Botón de Peligro */
+.btn-danger {
+  background-color: var(--color-danger);
+  color: white;
+}
+.btn-danger:hover:not(:disabled) { background-color: #c0392b; }
+
+/* Botón Secundario (para "Editar") */
+.btn-secondary {
+  background-color: var(--color-panel);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.btn-secondary:hover:not(:disabled) { background-color: #f9f9f9; }
+
+/* Botón de Éxito */
+.btn-success {
+  background-color: var(--color-success);
+  color: white;
+}
+.btn-success:hover:not(:disabled) { background-color: #27ae60; }
+
+/* Estilo para iconos en botones (solo icono) */
+.btn-icon {
+  padding: 10px;
+  font-size: 1rem;
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

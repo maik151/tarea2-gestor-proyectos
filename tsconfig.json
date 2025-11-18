@@ -13,7 +13,10 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+
+    // 👇 LA LÍNEA MÁGICA QUE ARREGLA TODO 👇
+    "lib": ["ES2022", "dom"]
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
@@ -24,11 +27,13 @@
   },
   "files": [],
   "references": [
+    // Asegúrate de que SOLO tengas estas dos referencias
     {
       "path": "./tsconfig.app.json"
     },
     {
       "path": "./tsconfig.spec.json"
     }
+    // (Borra cualquier referencia a "tsconfig.server.json")
   ]
 }

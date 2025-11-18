@@ -1,0 +1,49 @@
+/* src/app/components/kanban-board/kanban-board.component.css */
+
+.kanban-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas iguales */
+  gap: 1.5rem;
+}
+
+.kanban-column {
+  background-color: var(--color-bg); /* Fondo gris del body */
+  border-radius: 12px;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+}
+
+.column-header {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-text);
+  margin: 0.5rem 0 1.5rem 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kanban-list {
+  min-height: 400px; /* Altura mínima para que sea un 'dropzone' */
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+/* Cuando arrastras algo SOBRE esta lista */
+.cdk-drop-list-dragging {
+  background-color: #e9eff7; /* Un sutil color azulado */
+}
+
+/* El placeholder que dejamos en el HTML */
+.kanban-placeholder {
+  height: 150px; /* Alto de una tarjeta promedio */
+  background-color: #e0e6ed;
+  border: 2px dashed var(--color-primary);
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+/* Oculta la tarjeta original mientras se arrastra */
+.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}

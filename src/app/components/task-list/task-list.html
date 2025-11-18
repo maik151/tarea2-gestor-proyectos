@@ -1,31 +1,20 @@
 <div class="neumo-panel">
-  <table *ngIf="tareas && tareas.length > 0">
-    <thead>
-      <tr>
-        <th>Descripción</th>
-        <th>Proyecto</th>
-        <th>Asignado A</th>
-        <th>Estado</th>
-        <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let tarea of tareas">
-        <td>{{ tarea.descripcion }}</td>
-        <td>{{ tarea.proyecto }}</td>
-        <td>{{ tarea.asignadoA }}</td>
-        <td>
-          <span class="status" [class.completada]="tarea.completada">
-            {{ tarea.completada ? 'Completada' : 'Pendiente' }}
-          </span>
-        </td>
-        <td class="acciones">
-          <button (click)="editar.emit(tarea)" class="btn-editar">Editar</button>
-          <button (click)="eliminar.emit(tarea.id)" class="btn-eliminar">Eliminar</button>
-        </td>
-      </tr>
-    </tbody>
-  </table>
+  <div class="card-grid" *ngIf="tareas.length > 0; else emptyState">
+  <app-task-card 
+    *ngFor="let tarea of tareas"
+    [tarea]="tarea"
+    (editar)="editar.emit(tarea)"
+    (eliminar)="eliminar.emit(tarea.id!)">
+  </app-task-card>
+</div>
+
+<ng-template #emptyState>
+  <div class="empty-state">
+    <fa-icon [icon]="faInbox"></fa-icon>
+    <h3>Bandeja vacía</h3>
+    <p>Aún no hay tareas. ¡Añade una para empezar!</p>
+  </div>
+</ng-template>
   <div *ngIf="!tareas || tareas.length === 0" class="empty-state">
     No hay tareas para mostrar.
   </div>

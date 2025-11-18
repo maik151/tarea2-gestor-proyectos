@@ -1,0 +1,55 @@
+<div class="task-card" 
+  [ngClass]="{
+    'completada': tarea.estado === 'Completada',
+    'en-progreso': tarea.estado === 'En Progreso'
+  }">
+
+  <div class="card-header">
+    <span class="proyecto-tag">{{ tarea.proyecto }}</span>
+    <div class="acciones">
+      <button class="btn btn-icon btn-secondary" (click)="editar.emit()">
+        <fa-icon [icon]="faPen"></fa-icon>
+      </button>
+      <button class="btn btn-icon btn-danger" (click)="eliminar.emit()">
+        <fa-icon [icon]="faTrash"></fa-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <p class="descripcion">{{ tarea.descripcion }}</p>
+  </div>
+
+  <div class="card-details">
+    
+    <div *ngIf="tarea.prioridad" class="detail-item" [ngClass]="'prioridad-' + tarea.prioridad.toLowerCase()">
+      <fa-icon [icon]="faFlag"></fa-icon>
+      <span>{{ tarea.prioridad }}</span>
+    </div>
+
+    <div *ngIf="tarea.fechaVencimiento" class="detail-item">
+      <fa-icon [icon]="faCalendarAlt"></fa-icon>
+      <span>Vence: {{ tarea.fechaVencimiento }}</span>
+    </div>
+  </div>
+
+
+  <div class="card-footer">
+    <div class="status" 
+      [ngClass]="{
+        'completada': tarea.estado === 'Completada',
+        'en-progreso': tarea.estado === 'En Progreso'
+      }">
+      
+      <fa-icon *ngIf="tarea.estado === 'Completada'" [icon]="faCheckCircle"></fa-icon>
+      <fa-icon *ngIf="tarea.estado === 'En Progreso'" [icon]="faSpinner"></fa-icon>
+      <fa-icon *ngIf="tarea.estado === 'Pendiente'" [icon]="faClock"></fa-icon>
+      
+      <span>{{ tarea.estado }}</span>
+    </div>
+
+    <div class="asignado">
+      <span class="asignado-tag">{{ tarea.asignadoA }}</span>
+    </div>
+  </div>
+</div>
